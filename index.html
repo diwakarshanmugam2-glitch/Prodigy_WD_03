@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe | Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css?v=3">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <div class="app-container">
+        <!-- Left Sidebar: Stats -->
+        <aside class="sidebar left-panel glass-panel">
+            <div class="panel-header">
+                <i class="fa-solid fa-chart-column"></i> Session Stats
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">Wins</span>
+                    <span id="stat-wins" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Losses</span>
+                    <span id="stat-losses" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Draws</span>
+                    <span id="stat-draws" class="stat-value">0</span>
+                </div>
+            </div>
+
+            <div class="win-rate-container">
+                <div class="circular-progress" id="win-rate-circle">
+                    <span class="progress-value" id="win-rate-text">0%</span>
+                </div>
+                <p>Win Rate</p>
+            </div>
+
+            <div class="streak-container">
+                <span>Streak 🔥</span>
+                <span id="streak-count">0</span>
+            </div>
+
+            <div class="game-mode-selector" style="margin-bottom: 20px;">
+                <label>Game Mode</label>
+                <div class="difficulty-options"> <!-- Reusing class for layout -->
+                    <button class="mode-btn active" data-mode="PvAI">Vs AI</button>
+                    <button class="mode-btn" data-mode="PvP">Vs Player</button>
+                </div>
+            </div>
+
+            <div class="difficulty-selector" id="difficulty-selector">
+                <label>Difficulty</label>
+                <div class="difficulty-options">
+                    <button class="diff-btn active" data-diff="easy">Easy</button>
+                    <button class="diff-btn" data-diff="medium">Medium</button>
+                    <button class="diff-btn" data-diff="hard">Impossible</button>
+                </div>
+            </div>
+
+            <button id="reset-stats-btn" class="secondary-btn">Reset Stats</button>
+
+            <div class="history-panel">
+                <div class="panel-header-small"><i class="fa-solid fa-clock-rotate-left"></i> History</div>
+                <ul id="game-history-list">
+                    <li class="history-placeholder">No games yet</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content: Game Board -->
+        <main class="main-content">
+            <header class="game-header glass-panel-sm">
+                <div class="player-info active" id="player-x-info">
+                    <div class="avatar x-avatar"><i class="fa-solid fa-user"></i></div>
+                    <span class="player-name">You (X)</span>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="player-info" id="player-o-info">
+                    <span class="player-name">AI (O)</span>
+                    <div class="avatar o-avatar"><i class="fa-solid fa-robot"></i></div>
+                </div>
+            </header>
+
+            <div class="game-board-container glass-panel">
+                <div class="game-board" id="board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+                <div id="result-message" class="result-message hidden">
+                    <span id="winner-text"></span>
+                </div>
+            </div>
+
+            <div class="controls-area">
+                <button id="undo-btn" class="control-btn" disabled><i class="fa-solid fa-rotate-left"></i> Undo</button>
+                <button id="restart-btn" class="control-btn"><i class="fa-solid fa-arrows-rotate"></i> Restart</button>
+                <button id="new-game-btn" class="control-btn primary-btn"><i class="fa-solid fa-plus"></i> New
+                    Game</button>
+            </div>
+        </main>
+
+        <!-- Right Sidebar: AI & Themes -->
+        <aside class="sidebar right-panel">
+            <div class="top-controls">
+                <button id="theme-toggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                <button id="sound-toggle" class="icon-btn"><i class="fa-solid fa-volume-high"></i></button>
+            </div>
+
+            <div class="ai-panel glass-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-comments"></i> AI Says
+                </div>
+                <div class="ai-chat-bubble" id="ai-message">
+                    <i class="fa-solid fa-gamepad"></i> Let's play! I'm ready.
+                </div>
+
+                <div class="prediction-meter">
+                    <label>AI Confidence</label>
+                    <div class="meter-bar">
+                        <div class="meter-fill" id="ai-confidence" style="width: 50%"></div>
+                    </div>
+                    <span id="ai-confidence-text">50%</span>
+                </div>
+            </div>
+
+            <div class="themes-panel glass-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-palette"></i> Themes
+                </div>
+                <div class="theme-options">
+                    <button class="theme-btn active" data-theme="cyber">
+                        <span class="color-dot cyber"></span> Cyber
+                    </button>
+                    <button class="theme-btn" data-theme="sunset">
+                        <span class="color-dot sunset"></span> Sunset
+                    </button>
+                    <button class="theme-btn" data-theme="ocean">
+                        <span class="color-dot ocean"></span> Ocean
+                    </button>
+                    <button class="theme-btn" data-theme="forest">
+                        <span class="color-dot forest"></span> Forest
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="./game.js"></script>
+</body>
+
+</html>
